@@ -21,11 +21,12 @@ of boot images per drive and no customization of the boot menu's appearance.
 
 3. License keys
 
-A purchased license key removes the free edition's limits. A key is for one
-purchaser, which may be one person or one organization, and may be activated on
-up to five computers that the purchaser owns or controls at the same time. You
-may deactivate a computer to move an activation. A purchased license does not
-expire. You may not sell, share or publish your key.
+A purchased license key removes the free edition's limits. The key sold today is
+a personal license: it is for one individual, who may use it for personal or
+work tasks, on up to five computers at the same time. It is not a license for an
+organization, and may not be shared among its people. You may deactivate a
+computer to move an activation. A personal license does not expire. You may not
+sell, share or publish your key.
 
 The Software contacts the license service run by Polar (polar.sh) to activate,
 check and deactivate a key. It sends the key, an activation identifier and the
