@@ -72,8 +72,9 @@ To install a downloaded MSI without any prompts, from an administrator terminal:
 msiexec /i FlashPossible-<version>-x64.msi /qn
 ```
 
-**Update** by running the script again, or installing the newer MSI over the old
-one. **Uninstall** from *Settings > Apps > Installed apps*.
+**Update** from inside the app: when a newer version is out, an **Update** button
+appears at the top. It downloads the installer, checks it is signed by
+DevPossible, and installs it. Running the script again works too. **Uninstall** from *Settings > Apps > Installed apps*.
 
 ## Install on Linux
 
@@ -118,7 +119,8 @@ sudo dnf install ./flashpossible-<version>-x86_64.rpm   # Fedora
 ```
 
 Then start **FlashPossible** from your applications menu, or run `flashpossible`.
-**Update** by running the script again. **Uninstall** with
+The app tells you when a newer version is out; **update** by running the script
+again. **Uninstall** with
 `sudo apt remove flashpossible` or `sudo dnf remove flashpossible`.
 
 Writing a drive needs administrator rights, requested through polkit
