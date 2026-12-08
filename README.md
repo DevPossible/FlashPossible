@@ -116,9 +116,26 @@ sudo apt install ./FlashPossible-Debian-amd64.deb    # Ubuntu and Debian
 sudo dnf install ./FlashPossible-Fedora-x86_64.rpm    # Fedora
 ```
 
+Both packages are GPG-signed. To check a download, get
+[FlashPossible-signing-key.asc](https://github.com/DevPossible/FlashPossible/releases/latest/download/FlashPossible-signing-key.asc)
+into the same folder, then:
+
+```bash
+# Fedora
+sudo rpm --import FlashPossible-signing-key.asc
+rpm -K FlashPossible-Fedora-x86_64.rpm
+
+# Ubuntu and Debian
+gpg --import FlashPossible-signing-key.asc
+mkdir check && cd check && ar x ../FlashPossible-Debian-amd64.deb
+cat debian-binary control.tar.* data.tar.* | gpg --verify _gpgorigin -
+```
+
 Then start **FlashPossible** from your applications menu, or run `flashpossible`.
-The app tells you when a newer version is out; **update** by running the script
-again. **Uninstall** with
+**Update** from inside the app: when a newer version is out, an **Update** button
+appears at the top. It downloads the package, checks that DevPossible signed it
+and installs it with `apt` or `dnf`, asking for your password. Versions 1.0.3 and earlier
+can't do this yet, so update those by running the script again. **Uninstall** with
 `sudo apt remove flashpossible` or `sudo dnf remove flashpossible`.
 
 Writing a drive needs administrator rights, requested through polkit
