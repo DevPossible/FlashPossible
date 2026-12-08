@@ -98,7 +98,7 @@ Then pick your images, plug in a drive and select **Create USB**.
 
 ## Free and licensed
 
-| | Free | Licensed |
+| | Free | Personal license |
 |--|------|----------|
 | Browse and download images | ✔ | ✔ |
 | Persistent storage, bootloader updates | ✔ | ✔ |
@@ -106,8 +106,9 @@ Then pick your images, plug in a drive and select **Create USB**.
 | Boot menu background and colors | | ✔ |
 | Menu resolution and text mode | | ✔ |
 
-**[Buy a license](https://buy.polar.sh/polar_cl_MlZxTul5Cdhd4NEXe5jeSRQFqkoVFM2s4p3GE2X6nM8)**:
-one purchase, no expiry, up to five of your computers. Paste the key into
+**[Buy a personal license](https://buy.polar.sh/polar_cl_MlZxTul5Cdhd4NEXe5jeSRQFqkoVFM2s4p3GE2X6nM8)**:
+one purchase, no expiry. It is for one person, for home or work use, on up to
+five computers; it is not an organization license. Paste the key into
 Settings in the app. Find your key and manage activations in the
 [customer portal](https://polar.sh/devpossible/portal).
 
