@@ -22,50 +22,112 @@ In the commands below, replace `<version>` with the version you downloaded.
 
 ## Install on Windows
 
-1. Download `FlashPossible-<version>-x64.msi`.
-2. Double-click it, accept the license and choose **Install**. Windows asks for
-   administrator approval; the installer is signed by DevPossible LLC.
-3. Start **FlashPossible** from the Start menu.
+Paste this into PowerShell. It downloads the latest installer, checks its
+checksum and DevPossible's signature, and starts it. Windows asks for
+administrator approval.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    $ProgressPreference = 'SilentlyContinue'   # much faster downloads
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+
+    $release = Invoke-RestMethod 'https://api.github.com/repos/DevPossible/FlashPossible/releases/latest'
+    $msi = $release.assets | Where-Object { $_.name -like '*-x64.msi' }
+    $sums = $release.assets | Where-Object { $_.name -eq 'SHA256SUMS' }
+    $folder = Join-Path $env:TEMP "FlashPossible-$($release.tag_name)"
+    New-Item -ItemType Directory -Force $folder | Out-Null
+    $installer = Join-Path $folder $msi.name
+
+    Write-Host "Downloading $($msi.name)..."
+    Invoke-WebRequest $msi.browser_download_url -OutFile $installer -UseBasicParsing
+    Invoke-WebRequest $sums.browser_download_url -OutFile "$folder\SHA256SUMS" -UseBasicParsing
+
+    $line = Get-Content "$folder\SHA256SUMS" | Where-Object { $_.EndsWith($msi.name) }
+    if (-not $line -or (Get-FileHash $installer -Algorithm SHA256).Hash -ne ($line -split ' ')[0]) {
+        throw 'The download does not match its checksum.'
+    }
+    $signature = Get-AuthenticodeSignature $installer
+    if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notlike '*DevPossible*') {
+        throw 'The installer is not signed by DevPossible.'
+    }
+
+    $setup = Start-Process msiexec.exe -ArgumentList '/i', "`"$installer`"" -Wait -PassThru
+    if ($setup.ExitCode -notin 0, 3010) { throw "Setup did not finish (code $($setup.ExitCode))." }
+    Write-Host 'Installed. Start FlashPossible from the Start menu.'
+}
+```
+
+Or download `FlashPossible-<version>-x64.msi` from
+[Releases](https://github.com/DevPossible/FlashPossible/releases/latest) and
+double-click it.
 
 The app draws its window with Microsoft's WebView2 runtime, which Windows 11
 includes. If it is missing, the installer fetches it, which needs an internet
 connection.
 
-To install without any prompts, from an administrator terminal:
+To install a downloaded MSI without any prompts, from an administrator terminal:
 
 ```powershell
 msiexec /i FlashPossible-<version>-x64.msi /qn
 ```
 
-**Update** by installing the newer MSI over the old one. **Uninstall** from
-*Settings > Apps > Installed apps*.
+**Update** by running the script again, or installing the newer MSI over the old
+one. **Uninstall** from *Settings > Apps > Installed apps*.
 
 ## Install on Linux
 
-Run these from the folder holding the download.
-
-**Ubuntu and Debian**
+Paste this into a terminal. It picks the package for your system (`apt` or
+`dnf`), checks its checksum and installs it, asking for your `sudo` password.
+It needs `curl` (on Ubuntu: `sudo apt install curl`).
 
 ```bash
-sudo apt install ./flashpossible-<version>-amd64.deb
+(
+  set -eu
+  if [ "$(uname -m)" != x86_64 ]; then
+    echo "FlashPossible needs a 64-bit x86 computer." >&2; exit 1
+  fi
+  if command -v apt-get >/dev/null; then suffix='amd64.deb'; manager=apt-get
+  elif command -v dnf >/dev/null; then suffix='x86_64.rpm'; manager=dnf
+  else echo "No apt or dnf found: there is no package for this system." >&2; exit 1
+  fi
+
+  release=$(curl -fsSL https://api.github.com/repos/DevPossible/FlashPossible/releases/latest)
+  url=$(printf '%s' "$release" | grep -o "https://[^\"]*-$suffix" | head -n 1)
+  folder=$(mktemp -d)
+  chmod 755 "$folder"   # so apt can read the package
+  cd "$folder"
+
+  echo "Downloading ${url##*/}..."
+  curl -fL --progress-bar -O "$url"
+  curl -fsSL -O "${url%/*}/SHA256SUMS"
+  sha256sum -c SHA256SUMS --ignore-missing
+
+  sudo "$manager" install "./${url##*/}"
+  echo "Installed. Start FlashPossible from your applications menu."
+)
 ```
 
-**Fedora and other RPM distributions**
+Or download the package from
+[Releases](https://github.com/DevPossible/FlashPossible/releases/latest) and, in
+that folder, run one of:
 
 ```bash
-sudo dnf install ./flashpossible-<version>-x86_64.rpm
+sudo apt install ./flashpossible-<version>-amd64.deb    # Ubuntu and Debian
+sudo dnf install ./flashpossible-<version>-x86_64.rpm   # Fedora
 ```
 
 Then start **FlashPossible** from your applications menu, or run `flashpossible`.
-**Update** by installing the newer package the same way. **Uninstall** with
+**Update** by running the script again. **Uninstall** with
 `sudo apt remove flashpossible` or `sudo dnf remove flashpossible`.
 
 Writing a drive needs administrator rights, requested through polkit
 (`pkexec`). Run FlashPossible as your normal user, not with `sudo`.
 
-## Check your download
+## Check a manual download
 
-Each release includes `SHA256SUMS`. On Linux, in the folder with your download:
+The scripts above do this for you. Each release includes `SHA256SUMS`. On Linux,
+in the folder with your download:
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
