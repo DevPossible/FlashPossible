@@ -12,13 +12,11 @@ works here too.
 
 Get the latest version from **[Releases](https://github.com/DevPossible/FlashPossible/releases/latest)**.
 
-| System | File |
-|--------|------|
-| Windows 10 or 11, 64-bit | `FlashPossible-<version>-x64.msi` |
-| Ubuntu 24.04+, Debian 13+ | `flashpossible-<version>-amd64.deb` |
-| Fedora and other RPM distributions with GTK 4 and WebKitGTK 6.0 | `flashpossible-<version>-x86_64.rpm` |
-
-In the commands below, replace `<version>` with the version you downloaded.
+| System | Direct download |
+|--------|-----------------|
+| Windows 10 or 11, 64-bit | [FlashPossible-Windows-x64.msi](https://github.com/DevPossible/FlashPossible/releases/latest/download/FlashPossible-Windows-x64.msi) |
+| Ubuntu 24.04+, Debian 13+ | [FlashPossible-Debian-amd64.deb](https://github.com/DevPossible/FlashPossible/releases/latest/download/FlashPossible-Debian-amd64.deb) |
+| Fedora and other RPM distributions with GTK 4 and WebKitGTK 6.0 | [FlashPossible-Fedora-x86_64.rpm](https://github.com/DevPossible/FlashPossible/releases/latest/download/FlashPossible-Fedora-x86_64.rpm) |
 
 ## Install on Windows
 
@@ -33,7 +31,7 @@ administrator approval.
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
     $release = Invoke-RestMethod 'https://api.github.com/repos/DevPossible/FlashPossible/releases/latest'
-    $msi = $release.assets | Where-Object { $_.name -like '*-x64.msi' }
+    $msi = $release.assets | Where-Object { $_.name -eq 'FlashPossible-Windows-x64.msi' }
     $sums = $release.assets | Where-Object { $_.name -eq 'SHA256SUMS' }
     $folder = Join-Path $env:TEMP "FlashPossible-$($release.tag_name)"
     New-Item -ItemType Directory -Force $folder | Out-Null
@@ -58,7 +56,7 @@ administrator approval.
 }
 ```
 
-Or download `FlashPossible-<version>-x64.msi` from
+Or download `FlashPossible-Windows-x64.msi` from
 [Releases](https://github.com/DevPossible/FlashPossible/releases/latest) and
 double-click it.
 
@@ -69,7 +67,7 @@ connection.
 To install a downloaded MSI without any prompts, from an administrator terminal:
 
 ```powershell
-msiexec /i FlashPossible-<version>-x64.msi /qn
+msiexec /i FlashPossible-Windows-x64.msi /qn
 ```
 
 **Update** from inside the app: when a newer version is out, an **Update** button
@@ -88,13 +86,13 @@ It needs `curl` (on Ubuntu: `sudo apt install curl`).
   if [ "$(uname -m)" != x86_64 ]; then
     echo "FlashPossible needs a 64-bit x86 computer." >&2; exit 1
   fi
-  if command -v apt-get >/dev/null; then suffix='amd64.deb'; manager=apt-get
-  elif command -v dnf >/dev/null; then suffix='x86_64.rpm'; manager=dnf
+  if command -v apt-get >/dev/null; then package='FlashPossible-Debian-amd64.deb'; manager=apt-get
+  elif command -v dnf >/dev/null; then package='FlashPossible-Fedora-x86_64.rpm'; manager=dnf
   else echo "No apt or dnf found: there is no package for this system." >&2; exit 1
   fi
 
   release=$(curl -fsSL https://api.github.com/repos/DevPossible/FlashPossible/releases/latest)
-  url=$(printf '%s' "$release" | grep -o "https://[^\"]*-$suffix" | head -n 1)
+  url=$(printf '%s' "$release" | grep -o "https://[^\"]*/$package" | head -n 1)
   folder=$(mktemp -d)
   chmod 755 "$folder"   # so apt can read the package
   cd "$folder"
@@ -114,8 +112,8 @@ Or download the package from
 that folder, run one of:
 
 ```bash
-sudo apt install ./flashpossible-<version>-amd64.deb    # Ubuntu and Debian
-sudo dnf install ./flashpossible-<version>-x86_64.rpm   # Fedora
+sudo apt install ./FlashPossible-Debian-amd64.deb    # Ubuntu and Debian
+sudo dnf install ./FlashPossible-Fedora-x86_64.rpm    # Fedora
 ```
 
 Then start **FlashPossible** from your applications menu, or run `flashpossible`.
@@ -138,7 +136,7 @@ sha256sum -c SHA256SUMS --ignore-missing
 On Windows, compare this with the line for your file:
 
 ```powershell
-Get-FileHash .\FlashPossible-<version>-x64.msi -Algorithm SHA256
+Get-FileHash .\FlashPossible-Windows-x64.msi -Algorithm SHA256
 ```
 
 ## First run
