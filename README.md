@@ -17,7 +17,6 @@ Get the latest version from **[Releases](https://github.com/DevPossible/FlashPos
 | Windows 10 or 11, 64-bit | `FlashPossible-<version>-x64.msi` |
 | Ubuntu 24.04+, Debian 13+ | `flashpossible-<version>-amd64.deb` |
 | Fedora and other RPM distributions with GTK 4 and WebKitGTK 6.0 | `flashpossible-<version>-x86_64.rpm` |
-| Other 64-bit Linux | `FlashPossible-<version>-x86_64.AppImage` |
 
 In the commands below, replace `<version>` with the version you downloaded.
 
@@ -60,16 +59,6 @@ sudo dnf install ./flashpossible-<version>-x86_64.rpm
 Then start **FlashPossible** from your applications menu, or run `flashpossible`.
 **Update** by installing the newer package the same way. **Uninstall** with
 `sudo apt remove flashpossible` or `sudo dnf remove flashpossible`.
-
-**AppImage (no installation)**
-
-```bash
-chmod +x FlashPossible-<version>-x86_64.AppImage
-./FlashPossible-<version>-x86_64.AppImage
-```
-
-If it reports that FUSE is missing, either install your distribution's FUSE 2
-package (`libfuse2t64` on Ubuntu 24.04) or add `--appimage-extract-and-run`.
 
 Writing a drive needs administrator rights, requested through polkit
 (`pkexec`). Run FlashPossible as your normal user, not with `sudo`.
