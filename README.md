@@ -131,9 +131,9 @@ Settings in the app. Find your key and manage activations in the
 
 ## Help
 
-Report problems and ask questions in
-[Issues](https://github.com/DevPossible/FlashPossible/issues). Please do not post
-your license key there.
+The [user guide](https://github.com/DevPossible/FlashPossible/wiki) covers every
+feature; the **?** button in the app's title bar opens it. For anything else,
+email support@devpossible.com. Never send or post your license key.
 
 ## License
 
